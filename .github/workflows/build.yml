@@ -47,6 +47,11 @@ jobs:
           cp dungeon.png assets/icon-background.png
           npx capacitor-assets generate --android
           npx cap sync android
+          cat << 'EOF' >> android/app/build.gradle
+          dependencies {
+              implementation(platform("org.jetbrains.kotlin:kotlin-bom:1.8.22"))
+          }
+          EOF
 
       - name: Build Debug APK
         run: |
